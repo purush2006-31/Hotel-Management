@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Register as a customer and make reservations for your selected rooms.">
+    <title>Grand Stay - Customer Registration & Room Booking</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header & Navigation -->
+        <header>
+            <nav class="navbar">
+                <a href="index.html" class="logo" id="nav-logo">
+                    <i class="fa-solid fa-hotel"></i> Grand<span>Stay</span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="index.html" id="link-home">Home</a></li>
+                    <li><a href="hotels.html" id="link-hotels">Hotels</a></li>
+                    <li><a href="rooms.html" id="link-rooms">Rooms</a></li>
+                    <li><a href="booking.html" class="active" id="link-booking">Bookings</a></li>
+                    <li><a href="dashboard.html" class="btn-dashboard" id="link-dashboard">Admin Dashboard</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <h1 class="section-title" id="booking-page-title">Reservations & Registration</h1>
+
+            <!-- Flex layout for Forms -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 2rem; align-items: start; margin-top: 2rem;">
+                
+                <!-- Card 1: Customer Registration -->
+                <div class="form-container" style="margin: 0; max-width: 100%;">
+                    <h2 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem; color: var(--secondary);">
+                        <i class="fa-solid fa-user-plus"></i> 1. Customer Registration
+                    </h2>
+                    <form id="form-customer-register">
+                        <div class="form-group">
+                            <label for="reg-id">Customer ID (Number)</label>
+                            <input type="number" id="reg-id" required placeholder="e.g. 503">
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-name">Full Name</label>
+                            <input type="text" id="reg-name" required placeholder="e.g. Ramesh Kumar">
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-email">Email Address</label>
+                            <input type="email" id="reg-email" required placeholder="e.g. ramesh@gmail.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-phone">Phone Number</label>
+                            <input type="tel" id="reg-phone" required placeholder="e.g. 9876543212">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="reg-city">City</label>
+                                <input type="text" id="reg-city" required placeholder="e.g. Bangalore">
+                            </div>
+                            <div class="form-group">
+                                <label for="reg-address">Address</label>
+                                <input type="text" id="reg-address" required placeholder="e.g. Jayanagar">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-submit" id="btn-customer-submit">Register Customer</button>
+                    </form>
+                </div>
+
+                <!-- Card 2: Room Booking Form -->
+                <div class="form-container" style="margin: 0; max-width: 100%;">
+                    <h2 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem; color: var(--primary);">
+                        <i class="fa-solid fa-calendar-check"></i> 2. Reserve Your Room
+                    </h2>
+                    <form id="form-room-booking">
+                        <div class="form-group">
+                            <label for="book-id">Booking ID (Number)</label>
+                            <input type="number" id="book-id" required placeholder="e.g. 9002">
+                        </div>
+                        <div class="form-group">
+                            <label for="book-customer">Customer Name</label>
+                            <select id="book-customer" required>
+                                <option value="">Select registered customer</option>
+                                <!-- Populated dynamically -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="book-hotel">Hotel Name</label>
+                            <select id="book-hotel" required>
+                                <option value="">Select Hotel</option>
+                                <!-- Populated dynamically -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="book-room">Room Number</label>
+                            <select id="book-room" required>
+                                <option value="">Select Room</option>
+                                <!-- Populated dynamically based on hotel selection -->
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="book-checkin">Check-in Date</label>
+                                <input type="date" id="book-checkin" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="book-checkout">Check-out Date</label>
+                                <input type="date" id="book-checkout" required>
+                            </div>
+                        </div>
+
+                        <!-- Autocalculated Total Amount -->
+                        <div class="booking-summary-box">
+                            <div class="summary-row">
+                                <span>Room Rate (per night):</span>
+                                <span id="summary-rate">Rs. 0</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Number of Nights:</span>
+                                <span id="summary-nights">0</span>
+                            </div>
+                            <div class="summary-row total">
+                                <span>Total Amount:</span>
+                                <span id="summary-total">Rs. 0</span>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-submit" id="btn-booking-submit" style="background: linear-gradient(135deg, var(--primary) 0%, #4f46e5 100%); color: white;">
+                            Confirm Booking
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- Toast Notifications -->
+        <div class="toast" id="app-toast">
+            <i class="fa-solid fa-circle-check"></i>
+            <span id="toast-message"></span>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-content">
+                <p class="footer-text">&copy; 2026 Grand Stay Hotel Management System. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="hotels.html">Hotels</a>
+                    <a href="dashboard.html">Admin Portal</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Script loading -->
+    <script src="script.js"></script>
+</body>
+</html>

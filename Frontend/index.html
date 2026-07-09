@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Premium hotel booking management platform. Search, reserve rooms and manage bookings seamlessly with Grand Stay.">
+    <title>Grand Stay - Luxury Hotel Booking Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header & Navigation -->
+        <header>
+            <nav class="navbar">
+                <a href="index.html" class="logo" id="nav-logo">
+                    <i class="fa-solid fa-hotel"></i> Grand<span>Stay</span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="active" id="link-home">Home</a></li>
+                    <li><a href="hotels.html" id="link-hotels">Hotels</a></li>
+                    <li><a href="rooms.html" id="link-rooms">Rooms</a></li>
+                    <li><a href="booking.html" id="link-booking">Bookings</a></li>
+                    <li><a href="dashboard.html" class="btn-dashboard" id="link-dashboard">Admin Dashboard</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Hero Section & Search -->
+        <section class="hero">
+            <h1 id="hero-heading">Find Your <span>Dream Stay</span></h1>
+            <p>Experience the absolute best in hospitality. Compare and reserve the finest luxury rooms across the country in just a few clicks.</p>
+            
+            <div class="search-container">
+                <div class="search-field">
+                    <label for="search-city">Where to?</label>
+                    <select id="search-city">
+                        <option value="">All Cities</option>
+                        <option value="Bangalore">Bangalore</option>
+                        <option value="Goa">Goa</option>
+                        <option value="Manali">Manali</option>
+                        <option value="Hyderabad">Hyderabad</option>
+                        <option value="Mumbai">Mumbai</option>
+                    </select>
+                </div>
+                <div class="search-field">
+                    <label for="search-rating">Minimum Rating</label>
+                    <select id="search-rating">
+                        <option value="0">Any Rating</option>
+                        <option value="4.5">★ 4.5 & Up</option>
+                        <option value="4.0">★ 4.0 & Up</option>
+                        <option value="3.5">★ 3.5 & Up</option>
+                    </select>
+                </div>
+                <button type="button" class="btn-search" id="btn-search-submit">
+                    <i class="fa-solid fa-magnifying-glass"></i> Search Hotels
+                </button>
+            </div>
+        </section>
+
+        <!-- Main Content (Featured Hotels) -->
+        <main>
+            <h2 class="section-title">Featured Luxury Stays</h2>
+            
+            <div class="grid-hotels" id="featured-hotels-grid">
+                <!-- Dynamically populated via JS -->
+                <div class="loading-spinner" style="grid-column: 1/-1; text-align: center; padding: 3rem;">
+                    <i class="fa-solid fa-spinner fa-spin" style="font-size: 2rem; color: var(--primary);"></i>
+                    <p style="margin-top: 1rem; color: var(--text-muted);">Loading featured hotels...</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Toast Notifications -->
+        <div class="toast" id="app-toast">
+            <i class="fa-solid fa-circle-check"></i>
+            <span id="toast-message">Success message here!</span>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-content">
+                <p class="footer-text">&copy; 2026 Grand Stay Hotel Management System. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="hotels.html">Hotels</a>
+                    <a href="dashboard.html">Admin Portal</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Script loading -->
+    <script src="script.js"></script>
+</body>
+</html>

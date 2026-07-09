@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="View rooms available for booking. Filter by hotel name, capacity, and room type.">
+    <title>Grand Stay - Find Available Rooms</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header & Navigation -->
+        <header>
+            <nav class="navbar">
+                <a href="index.html" class="logo" id="nav-logo">
+                    <i class="fa-solid fa-hotel"></i> Grand<span>Stay</span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="index.html" id="link-home">Home</a></li>
+                    <li><a href="hotels.html" id="link-hotels">Hotels</a></li>
+                    <li><a href="rooms.html" class="active" id="link-rooms">Rooms</a></li>
+                    <li><a href="booking.html" id="link-booking">Bookings</a></li>
+                    <li><a href="dashboard.html" class="btn-dashboard" id="link-dashboard">Admin Dashboard</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <h1 class="section-title" id="rooms-page-title">Find Available Rooms</h1>
+            
+            <!-- Filters section -->
+            <div class="search-container" style="margin-bottom: 3rem;">
+                <div class="search-field">
+                    <label for="filter-hotel">Select Hotel</label>
+                    <select id="filter-hotel">
+                        <option value="">All Hotels</option>
+                        <!-- Dynamically filled with hotels -->
+                    </select>
+                </div>
+                <div class="search-field">
+                    <label for="filter-room-type">Room Type</label>
+                    <select id="filter-room-type">
+                        <option value="">Any Type</option>
+                        <option value="Standard">Standard</option>
+                        <option value="Deluxe">Deluxe</option>
+                        <option value="Suite">Suite</option>
+                    </select>
+                </div>
+                <div class="search-field">
+                    <label for="filter-room-status">Status</label>
+                    <select id="filter-room-status">
+                        <option value="">Any Status</option>
+                        <option value="Available" selected>Available</option>
+                        <option value="Booked">Booked</option>
+                    </select>
+                </div>
+                <button type="button" class="btn-search" id="btn-apply-room-filters">
+                    <i class="fa-solid fa-sliders"></i> Filter Rooms
+                </button>
+            </div>
+
+            <!-- Rooms Grid -->
+            <div class="grid-rooms" id="rooms-list-grid">
+                <!-- Dynamically populated via JS -->
+                <div class="loading-spinner" style="grid-column: 1/-1; text-align: center; padding: 3rem;">
+                    <i class="fa-solid fa-spinner fa-spin" style="font-size: 2rem; color: var(--primary);"></i>
+                    <p style="margin-top: 1rem; color: var(--text-muted);">Fetching rooms list...</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Toast Notifications -->
+        <div class="toast" id="app-toast">
+            <i class="fa-solid fa-circle-check"></i>
+            <span id="toast-message"></span>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-content">
+                <p class="footer-text">&copy; 2026 Grand Stay Hotel Management System. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="hotels.html">Hotels</a>
+                    <a href="dashboard.html">Admin Portal</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Script loading -->
+    <script src="script.js"></script>
+</body>
+</html>

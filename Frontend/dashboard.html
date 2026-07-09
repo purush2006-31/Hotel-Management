@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Centralized Administrator Portal to manage Hotels, Rooms, Customers, Bookings, and Payments.">
+    <title>Grand Stay - Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header & Navigation -->
+        <header>
+            <nav class="navbar">
+                <a href="index.html" class="logo" id="nav-logo">
+                    <i class="fa-solid fa-hotel"></i> Grand<span>Stay</span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="index.html" id="link-home">Home</a></li>
+                    <li><a href="hotels.html" id="link-hotels">Hotels</a></li>
+                    <li><a href="rooms.html" id="link-rooms">Rooms</a></li>
+                    <li><a href="booking.html" id="link-booking">Bookings</a></li>
+                    <li><a href="dashboard.html" class="active btn-dashboard" id="link-dashboard">Admin Dashboard</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <div class="dashboard-layout">
+                <!-- Page Title -->
+                <div>
+                    <h1 style="font-size: 2.2rem; font-weight: 800; margin-bottom: 0.5rem;">Administration Control Panel</h1>
+                    <p style="color: var(--text-muted);">Manage hotels, configure rooms, view customers, and track bookings & payments.</p>
+                </div>
+
+                <!-- Tabs navigation -->
+                <div class="dashboard-nav" id="dashboard-tabs">
+                    <button class="tab-btn active" data-tab="hotels" id="tab-hotels"><i class="fa-solid fa-hotel"></i> Hotels</button>
+                    <button class="tab-btn" data-tab="rooms" id="tab-rooms"><i class="fa-solid fa-door-open"></i> Rooms</button>
+                    <button class="tab-btn" data-tab="customers" id="tab-customers"><i class="fa-solid fa-users"></i> Customers</button>
+                    <button class="tab-btn" data-tab="bookings" id="tab-bookings"><i class="fa-solid fa-receipt"></i> Bookings</button>
+                    <button class="tab-btn" data-tab="payments" id="tab-payments"><i class="fa-solid fa-money-bill-wave"></i> Payments</button>
+                </div>
+
+                <!-- Actions and Search -->
+                <div class="dashboard-actions">
+                    <input type="text" class="search-filter" id="dashboard-search" placeholder="Search records...">
+                    <button type="button" class="btn-add-new" id="btn-dashboard-add">
+                        <i class="fa-solid fa-plus"></i> Add New Record
+                    </button>
+                </div>
+
+                <!-- Data Table -->
+                <div class="table-wrapper">
+                    <table id="dashboard-table">
+                        <thead id="table-head">
+                            <!-- Headers dynamically rendered by JS -->
+                        </thead>
+                        <tbody id="table-body">
+                            <!-- Rows dynamically rendered by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+
+        <!-- Dynamic CRUD Modal -->
+        <div class="modal" id="crud-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title" id="modal-title">Add New Record</h3>
+                    <button type="button" class="btn-close-modal" id="btn-close-modal">&times;</button>
+                </div>
+                
+                <form id="crud-form">
+                    <!-- Hidden field to check if ADD or EDIT mode -->
+                    <input type="hidden" id="form-action-mode" value="ADD">
+
+                    <!-- Form 1: Hotel Management Fields -->
+                    <div class="crud-fields-group" id="fields-hotels">
+                        <div class="form-group">
+                            <label for="hotel-id">Hotel ID</label>
+                            <input type="number" id="hotel-id" placeholder="e.g. 101">
+                        </div>
+                        <div class="form-group">
+                            <label for="hotel-name">Hotel Name</label>
+                            <input type="text" id="hotel-name" placeholder="e.g. Grand Palace">
+                        </div>
+                        <div class="form-group">
+                            <label for="hotel-location">Location</label>
+                            <input type="text" id="hotel-location" placeholder="e.g. MG Road">
+                        </div>
+                        <div class="form-group">
+                            <label for="hotel-city">City</label>
+                            <input type="text" id="hotel-city" placeholder="e.g. Bangalore">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="hotel-rating">Rating (out of 5)</label>
+                                <input type="number" step="0.1" min="1" max="5" id="hotel-rating" placeholder="e.g. 4.5">
+                            </div>
+                            <div class="form-group">
+                                <label for="hotel-contact">Contact Number</label>
+                                <input type="text" id="hotel-contact" placeholder="e.g. 9876543210">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="hotel-email">Email Address</label>
+                            <input type="email" id="hotel-email" placeholder="e.g. grand@gmail.com">
+                        </div>
+                    </div>
+
+                    <!-- Form 2: Room Management Fields -->
+                    <div class="crud-fields-group" id="fields-rooms" style="display:none;">
+                        <div class="form-group">
+                            <label for="room-id">Room ID</label>
+                            <input type="number" id="room-id" placeholder="e.g. 201">
+                        </div>
+                        <div class="form-group">
+                            <label for="room-hotel-name">Hotel Name</label>
+                            <select id="room-hotel-name">
+                                <option value="">Select Hotel</option>
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="room-number">Room Number</label>
+                                <input type="number" id="room-number" placeholder="e.g. 301">
+                            </div>
+                            <div class="form-group">
+                                <label for="room-type">Room Type</label>
+                                <select id="room-type">
+                                    <option value="Standard">Standard</option>
+                                    <option value="Deluxe">Deluxe</option>
+                                    <option value="Suite">Suite</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="room-price">Price (per night)</label>
+                                <input type="number" id="room-price" placeholder="e.g. 3500">
+                            </div>
+                            <div class="form-group">
+                                <label for="room-capacity">Capacity</label>
+                                <input type="number" id="room-capacity" placeholder="e.g. 2">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="room-status">Status</label>
+                            <select id="room-status">
+                                <option value="Available">Available</option>
+                                <option value="Booked">Booked</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Form 3: Customer Management Fields -->
+                    <div class="crud-fields-group" id="fields-customers" style="display:none;">
+                        <div class="form-group">
+                            <label for="cust-id">Customer ID</label>
+                            <input type="number" id="cust-id" placeholder="e.g. 501">
+                        </div>
+                        <div class="form-group">
+                            <label for="cust-name">Full Name</label>
+                            <input type="text" id="cust-name" placeholder="e.g. Rahul Sharma">
+                        </div>
+                        <div class="form-group">
+                            <label for="cust-email">Email Address</label>
+                            <input type="email" id="cust-email" placeholder="e.g. rahul@gmail.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="cust-phone">Phone Number</label>
+                            <input type="text" id="cust-phone" placeholder="e.g. 9876543210">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="cust-city">City</label>
+                                <input type="text" id="cust-city" placeholder="e.g. Hyderabad">
+                            </div>
+                            <div class="form-group">
+                                <label for="cust-address">Address</label>
+                                <input type="text" id="cust-address" placeholder="e.g. KPHB Colony">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Form 4: Booking Management Fields -->
+                    <div class="crud-fields-group" id="fields-bookings" style="display:none;">
+                        <div class="form-group">
+                            <label for="booking-id">Booking ID</label>
+                            <input type="number" id="booking-id" placeholder="e.g. 9001">
+                        </div>
+                        <div class="form-group">
+                            <label for="booking-customer-name">Customer Name</label>
+                            <select id="booking-customer-name">
+                                <option value="">Select Customer</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="booking-hotel-name">Hotel Name</label>
+                            <select id="booking-hotel-name">
+                                <option value="">Select Hotel</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="booking-room-number">Room Number</label>
+                            <select id="booking-room-number">
+                                <option value="">Select Room</option>
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="booking-check-in">Check In Date</label>
+                                <input type="date" id="booking-check-in">
+                            </div>
+                            <div class="form-group">
+                                <label for="booking-check-out">Check Out Date</label>
+                                <input type="date" id="booking-check-out">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="booking-total-amount">Total Amount (Rs.)</label>
+                                <input type="number" id="booking-total-amount" placeholder="e.g. 7000">
+                            </div>
+                            <div class="form-group">
+                                <label for="booking-status-val">Booking Status</label>
+                                <select id="booking-status-val">
+                                    <option value="Confirmed">Confirmed</option>
+                                    <option value="Pending">Pending</option>
+                                    <option value="Cancelled">Cancelled</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Form 5: Payment Management Fields -->
+                    <div class="crud-fields-group" id="fields-payments" style="display:none;">
+                        <div class="form-group">
+                            <label for="payment-id">Payment ID</label>
+                            <input type="number" id="payment-id" placeholder="e.g. 7001">
+                        </div>
+                        <div class="form-group">
+                            <label for="payment-booking-id">Booking ID</label>
+                            <select id="payment-booking-id">
+                                <option value="">Select Booking</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="payment-customer-name">Customer Name</label>
+                            <input type="text" id="payment-customer-name" placeholder="Customer Name will auto-fill..." readonly style="background: rgba(0,0,0,0.1); cursor:not-allowed;">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="payment-amount">Payment Amount</label>
+                                <input type="number" id="payment-amount" placeholder="Amount will auto-fill..." readonly style="background: rgba(0,0,0,0.1); cursor:not-allowed;">
+                            </div>
+                            <div class="form-group">
+                                <label for="payment-method">Payment Method</label>
+                                <select id="payment-method">
+                                    <option value="UPI">UPI</option>
+                                    <option value="Credit Card">Credit Card</option>
+                                    <option value="Debit Card">Debit Card</option>
+                                    <option value="Net Banking">Net Banking</option>
+                                    <option value="Cash">Cash</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="payment-status-val">Payment Status</label>
+                            <select id="payment-status-val">
+                                <option value="Success">Success</option>
+                                <option value="Pending">Pending</option>
+                                <option value="Failed">Failed</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-submit" id="btn-modal-submit" style="margin-top: 1rem;">Save Changes</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Toast Notifications -->
+        <div class="toast" id="app-toast">
+            <i class="fa-solid fa-circle-check"></i>
+            <span id="toast-message"></span>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-content">
+                <p class="footer-text">&copy; 2026 Grand Stay Hotel Management System. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="hotels.html">Hotels</a>
+                    <a href="dashboard.html">Admin Portal</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Script loading -->
+    <script src="script.js"></script>
+</body>
+</html>
